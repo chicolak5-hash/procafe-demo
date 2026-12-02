@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f3">
+  <meta name="description" content="Procafe website concept — explore the reference menu, customizable high-protein meals and meal subscriptions in Guntur.">
+  <title>Procafe — Fuel Your Body. Taste the Difference.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #2e7d32;
+      --green-dark: #205c27;
+      --green-mid: #4caf50;
+      --lime: #c9ed78;
+      --ink: #1d2b20;
+      --muted: #657267;
+      --cream: #f7f8f3;
+      --cream-2: #eef3e9;
+      --white: #fff;
+      --line: #e6ebe2;
+      --shadow: 0 18px 50px rgba(30, 65, 34, .09);
+      --radius: 24px;
+      --font: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --display: 'Manrope', var(--font);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 22px; height: 2px; background: var(--lime); border-radius: 2px; }
+    .section { padding: 100px 0; }
+    .section-heading { max-width: 620px; margin-bottom: 42px; }
+    .section-heading h2 { margin: 14px 0 12px; font: 800 clamp(2rem, 4vw, 3.25rem)/1.08 var(--display); letter-spacing: -.055em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 1.04rem; line-height: 1.75; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 52px; padding: 0 23px; border: 1px solid transparent; border-radius: 999px; font-size: .94rem; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; cursor: pointer; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: white; background: var(--green); box-shadow: 0 10px 24px rgba(46,125,50,.2); }
+    .btn-primary:hover { background: var(--green-dark); box-shadow: 0 14px 28px rgba(46,125,50,.26); }
+    .btn-secondary { color: var(--green-dark); background: white; border-color: #dce7d8; }
+    .btn-secondary:hover { background: #f4faef; }
+    .btn-lime { background: var(--lime); color: #20331f; }
+    .btn-lime:hover { background: #d6f68c; }
+    .arrow { font-size: 1.1rem; line-height: 1; }
+
+    /* Announcement + navigation */
+    .announcement { padding: 9px 16px; color: #f5ffe9; background: var(--green-dark); text-align: center; font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
+    .announcement strong { color: var(--lime); }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(247,248,243,.92); border-bottom: 1px solid rgba(220,229,216,.8); backdrop-filter: blur(16px); }
+    .nav-wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 13px 13px 13px 4px; font: 800 1.35rem var(--display); transform: rotate(-3deg); }
+    .brand-name { font: 800 1.35rem var(--display); letter-spacing: -.06em; }
+    .brand-name span { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 2.5vw, 34px); margin-left: auto; }
+    .nav-links a { color: #526154; font-size: .9rem; font-weight: 700; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-whatsapp { min-height: 44px; padding-inline: 17px; font-size: .84rem; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); background: white; cursor: pointer; }
+    .menu-toggle svg { width: 21px; height: 21px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 72px 0 88px; }
+    .hero::before { content: ''; position: absolute; width: 540px; height: 540px; top: -310px; right: -140px; border: 1px solid #e6eddf; border-radius: 50%; box-shadow: 0 0 0 46px rgba(232,240,225,.35), 0 0 0 92px rgba(232,240,225,.22); pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 58px; }
+    .hero-copy { padding-block: 22px; }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; color: var(--green-dark); background: #edf6e5; border: 1px solid #e1edd6; border-radius: 999px; font-size: .78rem; font-weight: 800; }
+    .hero-kicker span { color: #78a52e; font-size: 1rem; }
+    h1 { max-width: 650px; margin: 22px 0 20px; font: 800 clamp(3rem, 6vw, 5.35rem)/.99 var(--display); letter-spacing: -.075em; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy > p { max-width: 540px; margin: 0; color: var(--muted); font-size: 1.1rem; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+    .hero-proof { display: flex; align-items: center; gap: 14px; margin-top: 38px; color: var(--muted); font-size: .84rem; }
+    .proof-avatars { display: flex; padding-left: 4px; }
+    .proof-avatars span { width: 30px; height: 30px; display: grid; place-items: center; margin-left: -5px; border: 2px solid var(--cream); border-radius: 50%; background: #dceacb; font-size: .8rem; }
+    .proof-avatars span:nth-child(2) { background: #f1d9b9; }
+    .proof-avatars span:nth-child(3) { background: #d7e6ed; }
+    .proof-copy strong { color: var(--ink); }
+    .hero-visual { position: relative; min-height: 490px; }
+    .hero-image-wrap { position: absolute; inset: 0 28px 0 18px; overflow: hidden; border-radius: 47% 47% 24px 24px / 37% 37% 24px 24px; background: #d9e5ce; box-shadow: var(--shadow); }
+    .hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-image-wrap::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(17,39,20,.27)); }
+    .protein-float { position: absolute; z-index: 2; top: 55px; left: -5px; display: flex; align-items: center; gap: 11px; padding: 13px 17px; background: white; border-radius: 17px; box-shadow: var(--shadow); transform: rotate(-4deg); }
+    .protein-icon { width: 38px; height: 38px; display: grid; place-items: center; color: var(--green); background: #eef7e7; border-radius: 12px; font-size: 1.15rem; }
+    .protein-float strong { display: block; font: 800 1.1rem var(--display); }
+    .protein-float small { display: block; margin-top: 2px; color: var(--muted); font-size: .72rem; }
+    .fresh-float { position: absolute; z-index: 2; right: -3px; bottom: 48px; max-width: 185px; padding: 15px 17px; color: white; background: var(--green); border-radius: 18px; box-shadow: 0 15px 35px rgba(32,92,39,.24); }
+    .fresh-float strong { display: block; font: 800 1rem var(--display); }
+    .fresh-float span { display: block; margin-top: 4px; color: #e2f1d8; font-size: .76rem; line-height: 1.5; }
+    .hero-sticker { position: absolute; right: 3px; top: 4px; width: 84px; height: 84px; display: grid; place-items: center; color: var(--green-dark); background: var(--lime); border: 7px solid var(--cream); border-radius: 50%; text-align: center; font-size: .69rem; font-weight: 800; line-height: 1.15; transform: rotate(10deg); }
+
+    /* Why */
+    .why { background: white; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature-card { padding: 29px; background: #fbfcf9; border: 1px solid var(--line); border-radius: var(--radius); transition: transform .25s ease, box-shadow .25s ease; }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .feature-icon { width: 52px; height: 52px; display: grid; place-items: center; margin-bottom: 22px; color: var(--green); background: #eaf4e3; border-radius: 16px; }
+    .feature-icon svg { width: 25px; height: 25px; }
+    .feature-card h3 { margin: 0 0 9px; font: 800 1.18rem var(--display); letter-spacing: -.03em; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.7; }
+
+    /* Menu */
+    .menu-section { background: var(--cream); }
+    .menu-topline { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .menu-topline .section-heading { margin-bottom: 36px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .dish-card { overflow: hidden; background: white; border: 1px solid #e9eee5; border-radius: 22px; transition: transform .25s ease, box-shadow .25s ease; }
+    .dish-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .dish-photo { position: relative; height: 190px; overflow: hidden; background: #e6ecdf; }
+    .dish-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .dish-card:hover .dish-photo img { transform: scale(1.06); }
+    .dish-tag { position: absolute; top: 13px; left: 13px; padding: 7px 10px; color: var(--green-dark); background: rgba(255,255,255,.94); border-radius: 999px; font-size: .68rem; font-weight: 800; }
+    .dish-content { padding: 18px 17px 17px; }
+    .dish-title-row { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+    .dish-title-row h3 { margin: 0; font: 800 1.02rem/1.3 var(--display); letter-spacing: -.03em; }
+    .price { flex-shrink: 0; color: var(--green); font-size: .98rem; font-weight: 800; }
+    .dish-desc { min-height: 42px; margin: 9px 0 14px; color: var(--muted); font-size: .8rem; line-height: 1.55; }
+    .macro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-top: 13px; border-top: 1px solid #edf0e9; }
+    .macro { text-align: center; }
+    .macro strong { display: block; color: var(--ink); font-size: .78rem; font-weight: 800; }
+    .macro span { display: block; margin-top: 3px; color: #849087; font-size: .62rem; }
+    .menu-note { margin: 18px 0 0; color: #7b867c; font-size: .76rem; line-height: 1.6; }
+    .menu-bottom { display: flex; justify-content: center; margin-top: 34px; }
+
+    /* Full menu catalogue */
+    .menu-topline { align-items: end; }
+    .menu-total { margin-left: auto; width: max-content; flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; padding: 12px 16px; margin-bottom: 36px; background: #eef6e8; border: 1px solid #e0ebd8; border-radius: 16px; }
+    .menu-total strong { color: var(--green); font: 800 1.6rem/1 var(--display); }
+    .menu-total span { margin-top: 5px; color: var(--muted); font-size: .72rem; font-weight: 700; }
+    .menu-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 18px; }
+    .menu-search-wrap { min-height: 52px; width: min(100%, 460px); display: flex; align-items: center; gap: 11px; padding: 0 16px; background: white; border: 1px solid #e2e9dd; border-radius: 15px; box-shadow: 0 5px 18px rgba(30,65,34,.035); }
+    .menu-search-wrap svg { width: 20px; height: 20px; flex: 0 0 20px; color: #788879; }
+    .menu-search-wrap input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font: 500 .92rem var(--font); }
+    .menu-search-wrap input::placeholder { color: #9aa59a; }
+    .menu-search-wrap:focus-within { border-color: #8fbe85; box-shadow: 0 0 0 4px rgba(76,175,80,.1); }
+    .menu-results { color: #778477; font-size: .8rem; font-weight: 700; text-align: right; }
+    .menu-filters { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 15px; margin: 0 0 28px; scrollbar-width: thin; }
+    .menu-filter { flex: 0 0 auto; min-height: 39px; padding: 0 15px; color: #536253; background: white; border: 1px solid #e2e9dd; border-radius: 999px; font-size: .79rem; font-weight: 800; cursor: pointer; transition: color .2s ease, background .2s ease, border .2s ease, transform .2s ease; }
+    .menu-filter:hover { transform: translateY(-2px); border-color: #9dc796; }
+    .menu-filter.active { color: white; background: var(--green); border-color: var(--green); }
+    .menu-category-list { display: grid; gap: 12px; }
+    .menu-category-block { scroll-margin-top: 180px; overflow: hidden; background: rgba(255,255,255,.55); border: 1px solid #e1e9dc; border-radius: 18px; }
+    .menu-category-heading { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 19px; color: var(--ink); background: white; border: 0; text-align: left; cursor: pointer; transition: background .2s ease; }
+    .menu-category-heading:hover { background: #f7fbf3; }
+    .menu-category-heading h3 { margin: 0; font: 800 1.08rem var(--display); letter-spacing: -.035em; }
+    .menu-category-heading span { color: #7d8c7d; font-size: .74rem; font-weight: 700; white-space: nowrap; }
+    .menu-category-heading .category-title-wrap { display: flex; align-items: center; gap: 11px; }
+    .category-chevron { width: 28px; height: 28px; display: grid; place-items: center; flex: 0 0 28px; color: var(--green); background: #eef6e8; border-radius: 50%; font-size: 1rem; transition: transform .2s ease; }
+    .menu-category-block.is-open .category-chevron { transform: rotate(180deg); }
+    .menu-category-content { padding: 0 13px 13px; }
+    .menu-category-content[hidden] { display: none; }
+    .menu-quick-actions { display: flex; justify-content: flex-end; gap: 8px; margin: 0 0 12px; }
+    .menu-quick-actions button { padding: 8px 12px; color: var(--green-dark); background: #eef6e8; border: 1px solid #dcebd4; border-radius: 999px; font-size: .72rem; font-weight: 800; cursor: pointer; }
+    .menu-quick-actions button:hover { background: #e2f0d8; }
+    .menu-category-content .menu-items-grid { padding-top: 2px; }
+    .menu-items-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .menu-item-card { min-width: 0; overflow: hidden; display: flex; flex-direction: column; padding: 0; background: white; border: 1px solid #e8eee4; border-radius: 18px; box-shadow: 0 7px 20px rgba(32,70,35,.035); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .menu-item-card:hover { transform: translateY(-4px); border-color: #d5e5ce; box-shadow: 0 15px 30px rgba(32,70,35,.08); }
+    .menu-item-photo { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(135deg, #e8f0df, #f6e9d6); }
+    .menu-item-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .menu-item-card:hover .menu-item-photo img { transform: scale(1.055); }
+    .menu-item-photo::after { content: 'PROCAFE'; position: absolute; right: 10px; bottom: 9px; padding: 5px 8px; color: white; background: rgba(27,65,31,.72); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; font-size: .55rem; font-weight: 800; letter-spacing: .12em; }
+    .menu-item-content { min-width: 0; display: flex; flex: 1; flex-direction: column; padding: 15px 16px 16px; }
+    .menu-item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .menu-item-name { margin: 0; font: 800 .96rem/1.35 var(--display); letter-spacing: -.025em; }
+    .menu-item-price { flex: 0 0 auto; color: var(--green); font: 800 .95rem var(--display); white-space: nowrap; }
+    .menu-item-desc { margin: 8px 0 0; color: #6d7a6d; font-size: .78rem; line-height: 1.55; }
+    .menu-item-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .menu-meta-chip { padding: 5px 8px; color: #587057; background: #f0f6eb; border-radius: 7px; font-size: .66rem; font-weight: 800; }
+    .menu-item-card .menu-enquire { align-self: flex-start; margin-top: auto; padding: 12px 0 0; color: var(--green); font-size: .75rem; font-weight: 800; }
+    .menu-photo-note { margin: 14px 0 0; color: #7b867c; font-size: .73rem; line-height: 1.55; text-align: center; }
+    .menu-item-card .menu-enquire:hover { color: var(--green-dark); }
+    .menu-empty { padding: 38px 20px; color: var(--muted); background: white; border: 1px dashed #d8e4d2; border-radius: 20px; text-align: center; }
+    .menu-empty span { display: block; margin-bottom: 8px; font-size: 1.7rem; }
+    .menu-empty strong { color: var(--ink); font: 800 1.05rem var(--display); }
+    .menu-empty p { margin: 6px 0 0; font-size: .82rem; }
+    .customizer-panel { display: grid; grid-template-columns: .7fr 1.3fr; gap: 28px; margin-top: 48px; padding: 30px; background: white; border: 1px solid var(--line); border-radius: 26px; box-shadow: 0 10px 30px rgba(32,70,35,.045); }
+    .customizer-copy h3 { margin: 12px 0 9px; font: 800 1.55rem/1.1 var(--display); letter-spacing: -.045em; }
+    .customizer-copy p { margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.65; }
+    .customizer-options { display: grid; gap: 16px; }
+    .customizer-group strong { display: block; margin-bottom: 8px; color: #354736; font-size: .78rem; }
+    .option-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .option-chips span { padding: 6px 9px; color: #677668; background: #f4f7f0; border: 1px solid #e9efe4; border-radius: 999px; font-size: .67rem; font-weight: 600; }
+    .menu-note { max-width: 900px; margin: 22px auto 0; text-align: center; }
+
+    /* Subscription */
+    .subscription { position: relative; overflow: hidden; background: var(--green-dark); color: white; }
+    .subscription::before, .subscription::after { content: ''; position: absolute; border: 1px solid rgba(224,248,204,.13); border-radius: 50%; pointer-events: none; }
+    .subscription::before { width: 460px; height: 460px; top: -260px; right: -95px; box-shadow: 0 0 0 45px rgba(224,248,204,.035), 0 0 0 90px rgba(224,248,204,.025); }
+    .subscription::after { width: 360px; height: 360px; left: -240px; bottom: -260px; }
+    .subscription-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 65px; }
+    .subscription .eyebrow { color: var(--lime); }
+    .subscription .section-heading { margin: 0; }
+    .subscription h2 { color: white; }
+    .subscription .section-heading p { color: #d0dfcf; }
+    .subscription-benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-top: 28px; }
+    .subscription-benefits span { display: flex; align-items: center; gap: 9px; color: #e7f1e4; font-size: .88rem; font-weight: 600; }
+    .check { width: 21px; height: 21px; display: grid; place-items: center; flex: 0 0 21px; color: var(--green-dark); background: var(--lime); border-radius: 50%; font-size: .72rem; font-weight: 900; }
+    .plan-panel { padding: 28px; color: var(--ink); background: #f9fbf5; border-radius: 28px; box-shadow: 0 20px 60px rgba(0,0,0,.14); }
+    .plan-panel-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .plan-panel-top strong { font: 800 1.2rem var(--display); }
+    .plan-pill { padding: 7px 10px; color: var(--green-dark); background: #e8f3dc; border-radius: 999px; font-size: .68rem; font-weight: 800; }
+    .plan-options { display: grid; gap: 11px; }
+    .plan-option { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 16px 17px; background: white; border: 1px solid #e7ece2; border-radius: 16px; }
+    .plan-option.featured { border: 1.5px solid var(--green-mid); background: #f5faef; }
+    .plan-option strong { display: block; font-size: .94rem; }
+    .plan-option small { display: block; margin-top: 4px; color: var(--muted); font-size: .74rem; }
+    .plan-price { flex-shrink: 0; color: var(--green); font: 800 1.1rem var(--display); text-align: right; }
+    .plan-price small { color: #819082; font: 600 .68rem var(--font); }
+    .plan-panel .btn { width: 100%; margin-top: 17px; }
+    .plan-disclaimer { margin: 12px 3px 0; color: #8a9588; font-size: .68rem; line-height: 1.5; text-align: center; }
+
+    /* Location */
+    .contact-section { background: white; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; }
+    .contact-card { padding: 31px; background: var(--cream); border: 1px solid var(--line); border-radius: 24px; }
+    .contact-card h3 { margin: 0 0 23px; font: 800 1.28rem var(--display); }
+    .contact-item { display: flex; gap: 14px; margin-bottom: 21px; }
+    .contact-item:last-child { margin-bottom: 0; }
+    .contact-icon { width: 41px; height: 41px; display: grid; place-items: center; flex: 0 0 41px; color: var(--green); background: white; border: 1px solid #e8eee3; border-radius: 13px; }
+    .contact-icon svg { width: 19px; height: 19px; }
+    .contact-item strong { display: block; margin: 1px 0 4px; font-size: .88rem; }
+    .contact-item p, .contact-item a { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+    .contact-item a:hover { color: var(--green); }
+    .map-card { position: relative; min-height: 375px; overflow: hidden; display: flex; align-items: end; padding: 25px; background: #e9f0e2; border-radius: 24px; }
+    .map-pattern { position: absolute; inset: 0; opacity: .75; background-image: linear-gradient(30deg, transparent 47%, rgba(255,255,255,.9) 48%, rgba(255,255,255,.9) 51%, transparent 52%), linear-gradient(120deg, transparent 45%, rgba(255,255,255,.9) 46%, rgba(255,255,255,.9) 49%, transparent 50%), linear-gradient(90deg, rgba(174,199,162,.2) 1px, transparent 1px), linear-gradient(rgba(174,199,162,.2) 1px, transparent 1px); background-size: 170px 150px, 220px 190px, 42px 42px, 42px 42px; }
+    .map-road { position: absolute; width: 130%; height: 27px; left: -15%; top: 43%; background: #fff; border: 1px solid #dfe9d9; transform: rotate(-17deg); box-shadow: 0 0 0 7px rgba(255,255,255,.3); }
+    .map-road.two { top: 68%; left: -12%; transform: rotate(24deg); }
+    .map-pin { position: absolute; top: 36%; left: 52%; width: 54px; height: 54px; display: grid; place-items: center; color: white; background: var(--green); border: 6px solid rgba(255,255,255,.85); border-radius: 50% 50% 50% 8px; box-shadow: 0 8px 20px rgba(46,125,50,.25); transform: translate(-50%,-50%) rotate(-45deg); }
+    .map-pin svg { width: 20px; height: 20px; transform: rotate(45deg); }
+    .map-label { position: relative; z-index: 2; width: 100%; padding: 17px 18px; background: rgba(255,255,255,.94); border: 1px solid rgba(255,255,255,.8); border-radius: 17px; box-shadow: 0 10px 30px rgba(42,70,40,.08); backdrop-filter: blur(8px); }
+    .map-label strong { display: block; font: 800 1.05rem var(--display); }
+    .map-label span { display: block; margin-top: 4px; color: var(--muted); font-size: .78rem; }
+    .map-label a { display: inline-block; margin-top: 11px; color: var(--green); font-size: .8rem; font-weight: 800; }
+
+    /* Footer */
+    .footer { padding: 52px 0 24px; color: #d6e1d4; background: #17291a; }
+    .footer-top { display: flex; justify-content: space-between; gap: 40px; padding-bottom: 38px; }
+    .footer .brand-name { color: white; }
+    .footer-copy { max-width: 330px; margin: 15px 0 0; color: #aab9aa; font-size: .86rem; line-height: 1.7; }
+    .footer-links { display: flex; flex-wrap: wrap; align-content: start; gap: 16px 27px; padding-top: 8px; }
+    .footer-links a { color: #d6e1d4; font-size: .85rem; font-weight: 600; }
+    .footer-links a:hover { color: var(--lime); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); color: #91a391; font-size: .75rem; }
+    .whatsapp-float { position: fixed; z-index: 30; right: 22px; bottom: 22px; width: 58px; height: 58px; display: grid; place-items: center; color: white; background: #20b85a; border: 3px solid white; border-radius: 50%; box-shadow: 0 8px 24px rgba(22,95,48,.28); transition: transform .2s ease, box-shadow .2s ease; }
+    .whatsapp-float:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 12px 28px rgba(22,95,48,.35); }
+    .whatsapp-float svg { width: 27px; height: 27px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 980px) {
+      .menu-items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .customizer-panel { grid-template-columns: 1fr; }
+      .nav-links { gap: 17px; }
+      .nav-links a { font-size: .83rem; }
+      .hero-grid { gap: 30px; }
+      .hero-visual { min-height: 430px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .dish-photo { height: 220px; }
+      .subscription-grid { gap: 36px; }
+    }
+    @media (max-width: 760px) {
+      .menu-topline { display: flex; align-items: flex-end; gap: 12px; }
+      .menu-total { margin-bottom: 28px; padding: 10px 12px; }
+      .menu-total strong { font-size: 1.35rem; }
+      .menu-toolbar { align-items: stretch; flex-direction: column; }
+      .menu-search-wrap { width: 100%; }
+      .menu-results { text-align: left; }
+      .customizer-panel { padding: 22px 18px; }
+      .container { width: min(100% - 36px, 560px); }
+      .section { padding: 74px 0; }
+      .nav-wrap { min-height: 70px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-actions .nav-whatsapp { display: none; }
+      .nav-links { position: absolute; top: calc(100% + 1px); left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 18px 17px; background: rgba(247,248,243,.98); border-bottom: 1px solid var(--line); box-shadow: 0 18px 22px rgba(30,65,34,.07); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 5px; font-size: .96rem; border-bottom: 1px solid #e9eee6; }
+      .nav-links a:last-child { border-bottom: 0; }
+      .hero { padding: 48px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-copy { padding: 0; }
+      h1 { max-width: 520px; font-size: clamp(3.1rem, 13vw, 4.4rem); }
+      .hero-copy > p { font-size: 1rem; }
+      .hero-visual { min-height: 400px; max-width: 500px; width: 100%; margin: 0 auto; }
+      .hero-image-wrap { inset: 0 21px 0 18px; }
+      .protein-float { left: 0; top: 35px; }
+      .fresh-float { right: 0; bottom: 30px; }
+      .hero-sticker { right: 0; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { padding: 24px; }
+      .menu-topline { display: block; }
+      .menu-topline .section-heading { margin-bottom: 28px; }
+      .menu-topline > .btn { margin-top: -6px; margin-bottom: 25px; }
+      .dish-photo { height: 185px; }
+      .subscription-grid { grid-template-columns: 1fr; gap: 36px; }
+      .subscription-benefits { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .map-card { min-height: 310px; }
+      .footer-top { flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      .menu-topline { align-items: flex-start; }
+      .menu-total { margin-top: 4px; }
+      .menu-items-grid { grid-template-columns: 1fr; }
+      .menu-item-card { padding: 0; }
+      .menu-quick-actions { justify-content: flex-start; }
+      .menu-category-heading { padding: 15px 14px; }
+      .menu-category-content { padding: 0 9px 9px; }
+      .menu-category-heading h3 { font-size: 1.12rem; }
+      .customizer-panel { margin-top: 35px; }
+      .container { width: calc(100% - 30px); }
+      .announcement { font-size: .7rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .hero-visual { min-height: 335px; }
+      .protein-float { top: 24px; padding: 10px 12px; }
+      .fresh-float { bottom: 22px; padding: 12px 14px; }
+      .hero-sticker { width: 70px; height: 70px; font-size: .6rem; border-width: 5px; }
+      .menu-grid { gap: 12px; }
+      .dish-photo { height: 135px; }
+      .dish-content { padding: 14px 12px 13px; }
+      .dish-title-row { display: block; }
+      .price { display: block; margin-top: 5px; }
+      .dish-desc { min-height: 58px; font-size: .76rem; }
+      .macro-grid { gap: 2px; }
+      .macro strong { font-size: .7rem; }
+      .macro span { font-size: .56rem; }
+      .subscription-benefits { grid-template-columns: 1fr; }
+      .plan-panel { padding: 21px 17px; }
+      .contact-card { padding: 24px 20px; }
+      .footer-bottom { flex-direction: column; }
+      .whatsapp-float { width: 54px; height: 54px; right: 15px; bottom: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">PROCafe WEBSITE CONCEPT <strong>· Prototype preview for the Procafe team</strong></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Procafe home">
+        <span class="brand-mark" aria-hidden="true">p.</span>
+        <span class="brand-name">pro<span>cafe</span></span>
+      </a>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="#subscriptions">Subscriptions</a>
+        <a href="#why-procafe">Why Procafe</a>
+        <a href="#location">Location</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-whatsapp" href="https://wa.me/919577444442?text=Hi%20Procafe%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer"> <span aria-hidden="true">↗</span> WhatsApp us</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span aria-hidden="true">✳</span> Your everyday feel-good food</div>
+          <h1>Fuel Your Body.<br><em>Taste the Difference.</em></h1>
+          <p>Big on protein. Full of flavour. Made fresh, just the way you like it. Discover feel-good meals and easy subscriptions built around your routine.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">Explore the menu <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#subscriptions">Start a subscription <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-avatars" aria-hidden="true"><span>🥗</span><span>🍗</span><span>🥑</span></div>
+            <div class="proof-copy"><strong>Freshly prepared,</strong> with your goals in mind.</div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Fresh, colourful healthy meal bowl">
+          <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1100&q=85" alt="Fresh healthy bowl with greens, vegetables and grains" fetchpriority="high">
+          </div>
+          <div class="protein-float"><span class="protein-icon" aria-hidden="true">✦</span><span><strong>Protein first</strong><small>Flavour always included</small></span></div>
+          <div class="fresh-float"><strong>Fresh feels better.</strong><span>Real ingredients. Balanced plates. Happy taste buds.</span></div>
+          <div class="hero-sticker">EAT WELL<br>FEEL GREAT</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why" id="why-procafe">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">The Procafe way</span>
+          <h2>Good food that works as hard as you do.</h2>
+          <p>Healthy eating should be satisfying, simple and full of flavour. We make it easier to show up for your goals, one delicious meal at a time.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.7 3.2 8.1 7.5 9.8 4.3-1.7 7.5-5.1 7.5-9.8V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div>
+            <h3>Protein that powers you</h3>
+            <p>Build satisfying meals around protein-rich favourites, with options to fit your everyday routine.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="9" cy="5" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/><circle cx="7" cy="19" r="2" fill="white"/></svg></div>
+            <h3>Your meal, your way</h3>
+            <p>Choose your protein, sides and add-ons. Make every bowl, wrap or plate feel like yours.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4.4-2.8 7-6.2 7-10.3A4.7 4.7 0 0 0 10 8.9 4.7 4.7 0 0 0 3 10.7C3 14.8 7.2 18.5 12 21Z"/><path d="M12 20c-.4-5.1.9-9.1 5-12"/></svg></div>
+            <h3>Fresh ingredients, always</h3>
+            <p>Colourful produce, thoughtfully prepared recipes and feel-good ingredients in every bite.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="menu-topline">
+          <div class="section-heading">
+            <span class="eyebrow">The Procafe menu</span>
+            <h2>Find your feel-good favourite.</h2>
+            <p>Explore the full range — from protein-packed meals and fresh salads to smoothies, juices and better-for-you treats.</p>
+          </div>
+          <div class="menu-total"><strong id="menu-total">92</strong><span>menu favourites</span></div>
+        </div>
+
+        <div class="menu-toolbar">
+          <label class="menu-search-wrap" for="menu-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="menu-search" type="search" placeholder="Search biryani, salad, smoothie..." autocomplete="off">
+          </label>
+          <div class="menu-results" id="menu-results" aria-live="polite">Showing all menu items</div>
+        </div>
+        <div class="menu-filters" id="menu-filters" aria-label="Filter menu by category">
+          <button class="menu-filter active" type="button" data-category="All" aria-pressed="true">All categories</button>
+        </div>
+        <div class="menu-quick-actions" aria-label="Menu category controls">
+          <button type="button" id="expand-menu-categories">Expand all</button>
+          <button type="button" id="collapse-menu-categories">Collapse all</button>
+        </div>
+        <div class="menu-category-list" id="menu-category-list" aria-live="polite"></div>
+        <p class="menu-photo-note">Food photos are representative category imagery for this website prototype. Procafe can replace them with its own dish photography.</p>
+        <div class="menu-empty" id="menu-empty" hidden>
+          <span aria-hidden="true">🥑</span><strong>No matching dishes found</strong><p>Try another search or choose a different category.</p>
+        </div>
+
+        <div class="customizer-panel">
+          <div class="customizer-copy">
+            <span class="eyebrow">Make it yours</span>
+            <h3>Build a meal around your taste.</h3>
+            <p>Choose your protein, carbs, vegetables, flavours and dressing for a meal that fits your mood.</p>
+          </div>
+          <div class="customizer-options">
+            <div class="customizer-group"><strong>Choose your protein</strong><div class="option-chips"><span>Tofu</span><span>Cottage cheese</span><span>Boiled eggs</span><span>Fish</span><span>Shrimp</span><span>Chicken</span></div></div>
+            <div class="customizer-group"><strong>Choose your carbs</strong><div class="option-chips"><span>Brown rice</span><span>White rice</span><span>Cous cous · +₹50</span><span>Quinoa · +₹60</span><span>Mashed potato · +₹75</span><span>Pan-tossed sweet potato · +₹85</span><span>Mashed sweet potato · +₹75</span></div></div>
+            <div class="customizer-group"><strong>Choose your vegetables</strong><div class="option-chips"><span>Lettuce</span><span>Iceberg</span><span>Tomato</span><span>Onion</span><span>Broccoli</span><span>Bell peppers</span><span>Zucchini</span><span>Olives</span><span>Jalapeños</span></div></div>
+            <div class="customizer-group"><strong>Dressings</strong><div class="option-chips"><span>Orange carrot</span><span>Chilli garlic</span><span>Chilli almond</span><span>Thousand island</span><span>Chilli peanut</span><span>Soya ginger</span><span>Spicy Mexican</span><span>Mint mayo</span><span>Mango mustard</span><span>Chilli lime</span><span>Thai chilli</span><span>Harissa chilli</span></div></div>
+            <div class="customizer-group"><strong>Flavours</strong><div class="option-chips"><span>Lemon &amp; herb</span><span>Mint</span><span>5 spice</span><span>Pesto</span><span>Mint peri-peri</span><span>Lentil</span><span>Summer squash</span><span>Paprika</span><span>Yellow pepper</span><span>Garlic butter</span><span>Mushroom</span><span>Tomato garlic</span><span>Garlic pepper</span><span>Portofino</span><span>Kung pao</span><span>Mustard</span><span>Butter masala</span><span>Green pepper</span></div></div>
+          </div>
+        </div>
+
+        <p class="menu-note">Prototype menu transcribed from the reference video. The video shows both a printed menu and an online listing with some price differences; displayed prices follow the online listing where visible and the printed menu for additional items. Please confirm current prices, availability, ingredients, allergens and nutrition with Procafe before launch.</p>
+        <div class="menu-bottom"><a class="btn btn-primary" href="https://wa.me/919577444442?text=Hi%20Procafe%2C%20I%27d%20like%20to%20order%20from%20your%20menu." target="_blank" rel="noopener noreferrer">Order on WhatsApp <span class="arrow" aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="section subscription" id="subscriptions">
+      <div class="container subscription-grid">
+        <div class="section-heading">
+          <span class="eyebrow">Make healthy a habit</span>
+          <h2>Consistency tastes better with a plan.</h2>
+          <p>Less meal-planning stress. More feel-good food. Choose a weekly or monthly meal plan and make eating well part of your routine.</p>
+          <div class="subscription-benefits">
+            <span><i class="check">✓</i> Flexible meal choices</span>
+            <span><i class="check">✓</i> Protein-forward options</span>
+            <span><i class="check">✓</i> Easy WhatsApp support</span>
+            <span><i class="check">✓</i> Made for your schedule</span>
+          </div>
+        </div>
+        <div class="plan-panel">
+          <div class="plan-panel-top"><strong>Find your rhythm</strong><span class="plan-pill">MEAL PLANS</span></div>
+          <div class="plan-options">
+            <div class="plan-option"><div><strong>Weekly Reset</strong><small>6 meals · choose your favourites</small></div><div class="plan-price">₹1,199<small>/ week</small></div></div>
+            <div class="plan-option featured"><div><strong>Monthly Momentum</strong><small>24 meals · your routine, simplified</small></div><div class="plan-price">₹4,299<small>/ month</small></div></div>
+            <div class="plan-option"><div><strong>Build Your Plan</strong><small>Custom meals and frequency</small></div><div class="plan-price">Let's talk</div></div>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/919577444442?text=Hi%20Procafe%2C%20I%27m%20interested%20in%20a%20meal%20subscription.%20Please%20share%20the%20available%20plans." target="_blank" rel="noopener noreferrer">Start your subscription <span class="arrow" aria-hidden="true">↗</span></a>
+          <p class="plan-disclaimer">Plan names, meal counts and prices are sample content. Confirm availability, delivery/pickup terms and final pricing before launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="location">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Come say hello</span>
+          <h2>Your feel-good food stop in Guntur.</h2>
+          <p>Drop by, call ahead or send us a message. We’ll help you find something delicious for your day.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card" id="contact">
+            <h3>Visit Procafe</h3>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div><strong>Location</strong><p>D, 4th Ln, beside Lenskart Road,<br>7th Lane, Chandramouli Nagar,<br>Guntur, Andhra Pradesh 522007<br><small>Address shown in the supplied reference video — please verify before launch.</small></p></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div><strong>Opening hours</strong><p>Every day · 8:00 AM – 10:00 PM</p></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a15 15 0 0 0 5 5L15 13l5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 6c0-1.1.9-2 2-2Z"/></svg></span>
+              <div><strong>Call / WhatsApp</strong><a href="tel:+919577444442">+91 95774 44442</a></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg></span>
+              <div><strong>Instagram</strong><a href="https://www.instagram.com/procafe.guntur/" target="_blank" rel="noopener noreferrer">@procafe.guntur ↗</a></div>
+            </div>
+          </div>
+          <div class="map-card" aria-label="Illustrative map placeholder for Procafe in Guntur">
+            <div class="map-pattern" aria-hidden="true"></div><div class="map-road" aria-hidden="true"></div><div class="map-road two" aria-hidden="true"></div>
+            <div class="map-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div class="map-label"><strong>Procafe · Guntur</strong><span>Chandramouli Nagar, Guntur · Confirm the exact pin before launch.</span><a href="https://www.google.com/maps/search/?api=1&query=Procafe%2C%20D%204th%20Lane%2C%20Chandramouli%20Nagar%2C%20Guntur%2C%20Andhra%20Pradesh%20522007" target="_blank" rel="noopener noreferrer">Search Procafe on Google Maps ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#home" aria-label="Procafe home"><span class="brand-mark" aria-hidden="true">p.</span><span class="brand-name">pro<span>cafe</span></span></a>
+          <p class="footer-copy">Fresh food. Strong choices. Feel-good fuel for everyday life in Guntur.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#menu">Explore menu</a><a href="#subscriptions">Meal plans</a><a href="#why-procafe">Our approach</a><a href="#location">Find us</a><a href="https://www.instagram.com/procafe.guntur/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </nav>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Procafe. All rights reserved.</span><span>Eat well. Feel well. Repeat.</span></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/919577444442?text=Hi%20Procafe%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" aria-label="Chat with Procafe on WhatsApp">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3.2A12.7 12.7 0 0 0 5.16 22.48L3.4 28.8l6.48-1.7A12.75 12.75 0 1 0 16.02 3.2Zm0 23.25c-1.9 0-3.76-.5-5.38-1.46l-.39-.23-3.84 1.01 1.03-3.74-.25-.4a10.52 10.52 0 1 1 8.83 4.82Zm5.77-7.88c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.52-.16-.74.16-.22.33-.84 1.05-1.03 1.27-.19.22-.38.25-.7.08-.33-.16-1.38-.51-2.63-1.63-.97-.87-1.63-1.94-1.82-2.27-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.33.33-.55.1-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.02-2.44-.27-.64-.55-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.72s1.17 3.16 1.33 3.38c.16.22 2.3 3.51 5.58 4.92.78.34 1.39.55 1.86.7.78.25 1.5.22 2.06.13.63-.1 1.9-.78 2.17-1.54.27-.76.27-1.41.19-1.54-.08-.13-.3-.21-.63-.37Z"/></svg>
+  </a>
+
+  <script>
+    (() => {
+      const menuItems = [
+        // Salads
+        {category:'Salads',name:'Make Your Own Salad',price:305,desc:'Build a fresh salad with your choice of protein, vegetables and dressing.',kind:'Vegetarian option'},
+        {category:'Salads',name:'Tofu Fusion Salad',price:330,desc:'Tender tofu cubes with fresh vegetables and a zesty dressing.',p:10,c:10,f:6,kcal:134,kind:'Vegetarian'},
+        {category:'Salads',name:'Indian Cottage Cheese Fusion Salad',price:339,desc:'Creamy cottage cheese salad with bell peppers, feta and olives.',p:23,c:11,f:15,kcal:269,kind:'Vegetarian'},
+        {category:'Salads',name:'Chicken Salad',price:365,desc:'Chicken on lettuce with peppers, olives, feta, tomatoes and onions.',p:48,c:7,f:8,kcal:295,kind:'Non-veg'},
+        {category:'Salads',name:'Shrimp Salad',price:550,desc:'Grilled shrimp salad with lettuce, peppers, olives, feta and tomatoes.',p:33,c:7,f:4,kcal:196,kind:'Non-veg'},
+        {category:'Salads',name:'Nutrient-Rich Sprouts Mix',price:305,desc:'A fresh sprouts mix from the Procafe menu.',kind:'Vegetarian'},
+        {category:'Salads',name:'What-A-Melon Salad',price:305,desc:'Sweet and savoury salad with rocket, pine nuts and watermelon.',p:10,c:11,f:15,kcal:474,kind:'Vegetarian'},
+        {category:'Salads',name:'Greek God Salad',price:330,desc:'Lettuce, peppers, tomatoes, olives, feta and herbs.',p:6,c:19,f:38,kcal:443,kind:'Vegetarian'},
+
+        // Wraps
+        {category:'Wraps',name:'Make Your Own Wrap',price:330,desc:'Create your own wrap with a choice of protein and fresh fillings.',kind:'Customisable'},
+        {category:'Wraps',name:'Tofu Fusion Wrap',price:305,desc:'Succulent tofu and crisp vegetables in a soft tortilla with flavourful sauce.',p:24,c:55,f:14,kcal:442,kind:'Vegetarian'},
+        {category:'Wraps',name:'Cottage Cheese Fusion Wrap',price:330,desc:'Grilled cottage cheese with onions, peppers and low-fat cheese.',p:33,c:56,f:32,kcal:643,kind:'Vegetarian'},
+        {category:'Wraps',name:'Eggcellent Wrap',price:249,desc:'Egg omelet wrap with onions, peppers, tomatoes and low-fat cheese.',p:19,c:54,f:13,kcal:409,kind:'Egg'},
+        {category:'Wraps',name:'Chicken Fusion Wrap',price:339,desc:'Chicken wrap with onions, peppers, low-fat cheese and a choice of sauce.',p:56,c:54,f:17,kcal:592,kind:'Non-veg'},
+
+        // Dawn 2 Dusk
+        {category:'Dawn 2 Dusk',name:'Boiled Eggs (5 Whole Eggs)',price:120,desc:'Boiled eggs with optional salsa for a protein boost.',p:30,c:5,f:25,kcal:365,kind:'Egg'},
+        {category:'Dawn 2 Dusk',name:'Lean And Clean Omelet',price:155,desc:'Heart-healthy egg-white omelet with onions, tomatoes, salsa and multigrain bread.',p:20,c:28,f:14,kcal:316,kind:'Egg'},
+        {category:'Dawn 2 Dusk',name:'Indie Spiced Omelet',price:155,desc:'Spicy omelet with eggs, onions, tomatoes, salsa and multigrain bread.',p:20,c:28,f:19,kcal:366,kind:'Egg'},
+        {category:'Dawn 2 Dusk',name:'Mushroom Spinach Fusion Omelet',price:170,desc:'Mushroom-spinach omelet with multigrain bread, tomato and salsa.',p:21,c:24,f:20,kcal:358,kind:'Egg'},
+        {category:'Dawn 2 Dusk',name:'Scrambled Egg Symphony',price:170,desc:'Scrambled eggs with tomatoes, multigrain bread and Mexican salsa.',p:24,c:23,f:17,kcal:342,kind:'Egg'},
+        {category:'Dawn 2 Dusk',name:'Egg-Licious Kheema',price:190,desc:'Egg kheema with whole-wheat pav, rich in protein and flavour.',p:30,c:23,f:22,kcal:410,kind:'Egg'},
+        {category:'Dawn 2 Dusk',name:'Omelet Slider',price:190,desc:'A protein-rich omelet slider served in soft pav.',p:30,c:23,kind:'Egg'},
+        {category:'Dawn 2 Dusk',name:'Protein Packed Chicken Omelet',price:240,desc:'Chicken omelet with eggs, grilled tomatoes and Mexican salsa.',p:42,c:18,f:22,kcal:439,kind:'Non-veg'},
+        {category:'Dawn 2 Dusk',name:'Mighty Pancakes',price:250,desc:'Whole-wheat pancakes with yogurt, banana, whey and honey.',p:37,c:36,f:8,kcal:366,kind:'Vegetarian'},
+        {category:'Dawn 2 Dusk',name:'Overnight Oats',price:240,desc:'Customisable overnight oats with fruits, nuts and sweet drizzles.',kind:'Vegetarian'},
+
+        // Soups
+        {category:'Soups',name:'Golden Greens Soup',price:149,desc:'Corn and spinach soup, sweet and nutritious.',p:3,c:10,f:1,kcal:60,kind:'Vegetarian'},
+        {category:'Soups',name:'Tomato Shorba',price:159,desc:'Creamy tomato-basil soup, a nutrient-packed classic.',p:1,c:7,f:6,kcal:90,kind:'Vegetarian'},
+        {category:'Soups',name:'Fungi-Thyme Soup',price:189,desc:'Velvety mushroom soup with aromatic herbs and a cream swirl.',p:5,c:7,f:6,kcal:106,kind:'Vegetarian'},
+        {category:'Soups',name:'Farm Fresh Fusion Soup',price:179,desc:'Global vegetables, herbs and spices in a rich, flavourful broth.',p:4,c:14,f:8,kcal:144,kind:'Vegetarian'},
+        {category:'Soups',name:'Exotic Oriental Broth',price:189,desc:'Aromatic broth with Asian spices and crisp vegetables.',p:4,c:14,f:8,kcal:144,kind:'Vegetarian'},
+        {category:'Soups',name:'Exotic Burnt Garlic Soup',price:179,desc:'A rich burnt-garlic soup.',p:4,c:14,f:8,kcal:144,kind:'Vegetarian'},
+        {category:'Soups',name:'Broccoli Bliss Soup',price:189,desc:'Simple, aromatic and nourishing broccoli soup.',p:3,c:8,f:5,kcal:90,kind:'Vegetarian'},
+        {category:'Soups',name:'Almond & Broccoli Bliss',price:225,desc:'Almond and broccoli soup with a creamy, nutrient-rich finish.',p:10,c:13,f:27,kcal:337,kind:'Vegetarian'},
+        {category:'Soups',name:'Lemon Coriander Soup',price:179,desc:'Bright citrus flavours with earthy coriander in a refreshing hot soup.',p:2,c:9,f:5,kcal:89,kind:'Vegetarian'},
+        {category:'Soups',name:'Eggstravaganza Bliss',price:199,desc:'A creamy egg soup with bell peppers and fresh herbs.',kind:'Egg'},
+        {category:'Soups',name:'Clucking Good Broth',price:259,desc:'A comforting chicken broth from the Procafe menu.',kind:'Non-veg'},
+        {category:'Soups',name:'Pumpkin Puree Delight',price:159,desc:'Pumpkin soup with garlic, onion and celery.',p:2,c:9,f:5,kcal:89,kind:'Vegetarian'},
+
+        // Burgers
+        {category:'Burgers',name:'Tofu Burger',price:320,desc:'Savoury tofu in whole-wheat buns with lettuce, tomatoes, pickles and vegan aioli.',p:26,c:50,f:16,kcal:448,kind:'Vegetarian'},
+        {category:'Burgers',name:'Cottage Cheese Burger',price:320,desc:'Cottage cheese burger with onions, bell peppers, lettuce and low-fat cheese.',p:27,c:43,f:27,kcal:521,kind:'Vegetarian'},
+        {category:'Burgers',name:'Chicken Burger',price:360,desc:'Chicken with sauce, onions, peppers, lettuce and low-fat cheese.',p:49,c:48,f:16,kcal:531,kind:'Non-veg'},
+        {category:'Burgers',name:'Fish Fillet Burger',price:410,desc:'Tilapia burger with onions, peppers, lettuce and low-fat cheese.',p:44,c:48,f:15,kcal:504,kind:'Non-veg'},
+
+        // Sandwiches
+        {category:'Sandwiches',name:'Italian Herbed Chicken Sandwich',price:560,desc:'Italian-style chicken sandwich with olives, basil, peppers and yogurt dressing.',p:50,c:25,f:18,kcal:460,kind:'Non-veg'},
+        {category:'Sandwiches',name:'Cheesy Chilli Chicken Sandwich',price:360,desc:'Spicy chicken sandwich with onions, tomatoes, lettuce, olives and jalapeños.',p:58,c:26,f:15,kcal:475,kind:'Non-veg'},
+        {category:'Sandwiches',name:'Egg Sandwich',price:240,desc:'Boiled egg sandwich with onion, tomato, lettuce and yogurt dressing.',p:33,c:40,f:25,kcal:520,kind:'Egg'},
+        {category:'Sandwiches',name:'Spinach Corn Mushroom Sandwich',price:240,desc:'Corn, mushroom and spinach sandwich with cheese and multigrain bread.',p:22,c:43,f:25,kcal:493,kind:'Vegetarian'},
+        {category:'Sandwiches',name:'Grilled Veggie Sandwich',price:330,desc:'Grilled vegetables with zucchini, peppers, onions, lettuce and cheese.',p:15,c:39,f:11,kcal:316,kind:'Vegetarian'},
+        {category:'Sandwiches',name:'Cottage Cheese Sandwich',price:320,desc:'A grilled cottage cheese sandwich.',p:25,c:40,f:17,kind:'Vegetarian'},
+        {category:'Sandwiches',name:'Peanana Sandwich',price:210,desc:'Peanut butter, banana and honey sandwich — sweet, crunchy and nutritious.',p:21,c:38,f:22,kcal:434,kind:'Vegetarian'},
+        {category:'Sandwiches',name:'Tofu Sandwich',price:320,desc:'Grilled tofu sandwich with onions, peppers, lettuce and low-fat cheese.',p:20,c:40,f:13,kcal:357,kind:'Vegetarian'},
+
+        // Power Meals
+        {category:'Power Meals',name:'High Protein Yellow Lentil Meal',price:349,desc:'Lentils with sautéed zucchini, peppers, broccoli, mushrooms and greens.',p:25,c:68,f:15,kcal:502,kind:'Vegetarian'},
+        {category:'Power Meals',name:'High Protein Beany Meal',price:359,desc:'A bean medley with sautéed vegetables and greens.',p:26,c:63,f:17,kcal:508,kind:'Vegetarian'},
+        {category:'Power Meals',name:'Tofu Meal',price:415,desc:'Tofu with vegetables and a balanced carb base.',p:27,c:58,f:19,kcal:430,kind:'Vegetarian'},
+        {category:'Power Meals',name:'Cottage Cheese Meal',price:440,desc:'Cottage cheese with zucchini, peppers, broccoli, mushrooms and greens.',p:40,c:59,f:28,kcal:647,kind:'Vegetarian'},
+        {category:'Power Meals',name:'Eggcellent Meal',price:359,desc:'Minced eggs with vegetables and nutritious red matta rice.',p:44,c:58,f:22,kcal:606,kind:'Egg'},
+        {category:'Power Meals',name:'Chicken Meal',price:470,desc:'Chicken with sautéed zucchini, peppers, broccoli, mushrooms and greens.',p:65,c:55,f:21,kcal:672,kind:'Non-veg'},
+        {category:'Power Meals',name:'Fish Meal',price:530,desc:'Tilapia with zucchini, peppers, broccoli, mushrooms and green beans.',p:58,c:58,f:20,kcal:631,kind:'Non-veg'},
+        {category:'Power Meals',name:'Shrimp Meal',price:530,desc:'Shrimp with zucchini, peppers, broccoli, mushrooms and green beans.',p:50,c:55,f:27,kcal:660,kind:'Non-veg'},
+
+        // Protein Biryanis
+        {category:'Protein Biryanis',name:'High Protein Soya Biryani',price:420,desc:'Soya biryani with protein-rich soya and fragrant rice.',p:62,c:72,f:5,kcal:582,kind:'Vegetarian'},
+        {category:'Protein Biryanis',name:'High Protein Cottage Cheese Biryani',price:440,desc:'Marinated cottage cheese and fragrant basmati rice with spices and cilantro.',p:62,c:59,f:28,kcal:736,kind:'Vegetarian'},
+        {category:'Protein Biryanis',name:'High Protein Chicken Biryani',price:470,desc:'High-protein chicken biryani with tender chicken and fragrant rice.',p:62,c:33,f:20,kcal:560,kind:'Non-veg'},
+
+        // Procafe Signature mains
+        {category:'Procafe Signature',name:'Jamaican Herb Cottage Cheese Steak with Broccoli & Beans',price:449,desc:'Signature cottage cheese steak with broccoli and beans. Served with blue pea tea rice or blue pea tea buckwheat pasta.',kind:'Vegetarian'},
+        {category:'Procafe Signature',name:'Jamaican Herb Chicken Steak with Broccoli & Beans',price:449,desc:'Jamaican-herb chicken steak with broccoli and beans. Served with blue pea tea rice or blue pea tea buckwheat pasta.',kind:'Non-veg'},
+        {category:'Procafe Signature',name:'Chermoula Chicken with Green Peas',price:530,desc:'Chermoula-flavoured chicken served with roasted green peas.',p:65,c:55,f:21,kcal:672,kind:'Non-veg'},
+        {category:'Procafe Signature',name:'Stuffed Chicken Roulade',price:530,desc:'Stuffed chicken roulade with herbs, cheese and spices.',p:65,c:55,f:21,kcal:672,kind:'Non-veg'},
+        {category:'Procafe Signature',name:'Fish Steak with Wasabi Sauce & Mango Salsa',price:530,desc:'Wasabi-marinated fish steak with mango salsa.',p:58,c:55,f:20,kcal:631,kind:'Non-veg'},
+
+        // Entrees
+        {category:'Entrées',name:'Sweet Potato Fries',price:299,desc:'Golden-brown sweet potato fries, lightly seasoned.',p:2.4,c:30,f:7.7,kcal:199,kind:'Vegetarian'},
+        {category:'Entrées',name:'Hummus with Pita Bread',price:360,desc:'Creamy chickpea dip blended with tahini, lemon and garlic, served with pita bread.',p:15,c:78,f:9,kcal:453,kind:'Vegetarian'},
+        {category:'Entrées',name:'Protein Pav Bhaji',price:349,desc:'A protein-forward take on a familiar comfort-food favourite.',kind:'Vegetarian'},
+        {category:'Entrées',name:'Buckwheat Pasta (Spaghetti / Fusilli)',price:480,desc:'Buckwheat fusilli with vegetables and a choice of yellow pepper, pesto or Arrabbiata sauce.',p:20,c:78,f:25,kcal:620,kind:'Vegetarian'},
+        {category:'Entrées',name:'Cottage Cheese Thatte Idli',price:299,desc:'A Procafe-style cottage cheese thatte idli.',kind:'Vegetarian'},
+        {category:'Entrées',name:'Chicken Thatte Idli',price:299,desc:'A savoury chicken thatte idli from the signature menu.',kind:'Non-veg'},
+        {category:'Entrées',name:'Chicken Jerky (Peri-Peri / Jamaican Spice)',price:299,desc:'Chicken jerky with a choice of peri-peri or Jamaican spice.',kind:'Non-veg'},
+
+        // Pizzas
+        {category:'Pizzas',name:'Fiery Mushroom Pizza',price:370,desc:'Crispy crust with fiery sautéed mushrooms, jalapeños and red onions.',p:29,c:75,f:24,kcal:632,kind:'Vegetarian'},
+        {category:'Pizzas',name:'Classic Mexican Pizza',price:440,desc:'Crispy crust topped with jalapeños, black beans, corn and cheddar.',p:38,c:75,f:24,kcal:668,kind:'Vegetarian'},
+        {category:'Pizzas',name:'Classic Veggies Pizza',price:349,desc:'A colourful classic vegetable pizza from the printed menu.',kind:'Vegetarian'},
+        {category:'Pizzas',name:'Mexican Cottage Cheese Pizza',price:440,desc:'Crispy crust topped with cottage cheese, salsa, jalapeños and black beans.',p:42,c:75,f:24,kcal:684,kind:'Vegetarian'},
+        {category:'Pizzas',name:'Peri Peri Cottage Cheese Pizza',price:349,desc:'Cottage cheese pizza with a peri-peri flavour.',kind:'Vegetarian'},
+        {category:'Pizzas',name:'Mexican Chicken Pizza',price:500,desc:'Crispy crust with seasoned chicken, salsa, jalapeños, corn and black beans.',p:65,c:75,f:24,kcal:776,kind:'Non-veg'},
+        {category:'Pizzas',name:'Peri Peri Chicken Pizza',price:500,desc:'Crispy crust topped with peri-peri chicken, mozzarella and bell peppers.',p:56,c:75,f:24,kcal:740,kind:'Non-veg'},
+
+        // Smoothies
+        {category:'Smoothies',name:'Cocomango Smoothie',price:295,desc:'A tropical mango-and-coconut smoothie.',kind:'Vegetarian'},
+        {category:'Smoothies',name:'Nutty Nana Smoothie',price:295,desc:'Banana and almond smoothie, rich in vitamins, minerals and healthy fats.',kind:'Vegetarian'},
+        {category:'Smoothies',name:'Date-Nana Delight',price:295,desc:'Date and banana smoothie with natural caramel-like sweetness.',kind:'Vegetarian'},
+        {category:'Smoothies',name:'Green Goddess Glow',price:295,desc:'Velvety avocado, sweet banana and fresh spinach smoothie.',kind:'Vegetarian'},
+        {category:'Smoothies',name:'Berry Banana Dragon Swirl',price:295,desc:'Dragon fruit, banana and strawberry smoothie.',kind:'Vegetarian'},
+
+        // Juices
+        {category:'Juices',name:'Citrus Berry Blitz',price:225,desc:'A refreshing citrus-and-berry juice.',kind:'Vegetarian'},
+        {category:'Juices',name:'Pine-Apple Fusion',price:225,desc:'Crisp apple and sweet pineapple juice.',kind:'Vegetarian'},
+        {category:'Juices',name:'Carrot Pineapple Burst',price:175,desc:'Refreshing carrot and pineapple juice, rich in vitamins and antioxidants.',kind:'Vegetarian'},
+        {category:'Juices',name:'Green Booster',price:225,desc:'Kale, spinach, watermelon, lemon and mint in a refreshing green juice.',kind:'Vegetarian'},
+        {category:'Juices',name:'Minty Melon Burst',price:175,desc:'Watermelon and basil juice, packed with antioxidants and hydration.',kind:'Vegetarian'},
+
+        // Desserts
+        {category:'Desserts',name:'Chocolate Tart',price:299,desc:'Rich chocolate filling in a crisp tart shell, infused with protein.',kind:'Vegetarian'},
+        {category:'Desserts',name:'New York Cheese Cake',price:299,desc:'Velvety New York cheesecake infused with protein.',kind:'Vegetarian'},
+        {category:'Desserts',name:'Whole Wheat Brownie',price:230,desc:'Fudgy whole-wheat brownie with a crackly crust.',kind:'Vegetarian'},
+        {category:'Desserts',name:'Keto Brownie',price:345,desc:'Fudgy and moist brownie made with wholesome ingredients.',kind:'Vegetarian'},
+        {category:'Desserts',name:'High Protein Nutty Cookies (2 Pcs)',price:160,desc:'Chewy, nut-packed cookies with protein for an energy boost.',kind:'Vegetarian'}
+      ];
+
+      const categoryOrder = ['Salads','Wraps','Dawn 2 Dusk','Soups','Burgers','Sandwiches','Power Meals','Protein Biryanis','Procafe Signature','Entrées','Pizzas','Smoothies','Juices','Desserts'];
+      // Representative food photography by menu category. These are illustrative
+      // category images for this concept site, not verified photos of each exact dish.
+      const categoryImages = {
+        'Salads': 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=82',
+        'Wraps': 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=82',
+        'Dawn 2 Dusk': 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=82',
+        'Soups': 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82',
+        'Burgers': 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=82',
+        'Sandwiches': 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=82',
+        'Power Meals': 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=82',
+        'Protein Biryanis': 'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=82',
+        'Procafe Signature': 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=82',
+        'Entrées': 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=82',
+        'Pizzas': 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=82',
+        'Smoothies': 'https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=900&q=82',
+        'Juices': 'https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=900&q=82',
+        'Desserts': 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=82'
+      };
+      const categoryList = document.getElementById('menu-category-list');
+      const filterList = document.getElementById('menu-filters');
+      const searchInput = document.getElementById('menu-search');
+      const resultsLabel = document.getElementById('menu-results');
+      const emptyState = document.getElementById('menu-empty');
+      const totalLabel = document.getElementById('menu-total');
+      let selectedCategory = 'All';
+      let openCategories = new Set();
+
+      const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      const whatsappUrl = (item) => 'https://wa.me/919577444442?text=' + encodeURIComponent('Hi Procafe, I would like to enquire about ' + item + '. Please share availability.');
+
+      categoryOrder.forEach((category) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'menu-filter';
+        button.dataset.category = category;
+        button.textContent = category;
+        button.setAttribute('aria-pressed', 'false');
+        filterList.appendChild(button);
+      });
+      totalLabel.textContent = menuItems.length;
+
+      function renderMenu() {
+        const term = searchInput.value.trim().toLowerCase();
+        const visible = menuItems.filter((item) => {
+          const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
+          const searchable = [item.name, item.category, item.desc || '', item.kind || ''].join(' ').toLowerCase();
+          return matchesCategory && searchable.includes(term);
+        });
+        const groups = categoryOrder.map((category) => ({
+          category,
+          items: visible.filter((item) => item.category === category)
+        })).filter((group) => group.items.length > 0);
+
+        categoryList.innerHTML = groups.map((group) => `
+          <section class="menu-category-block ${openCategories.has(group.category) ? 'is-open' : ''}" data-menu-group="${escapeHTML(group.category)}" aria-label="${escapeHTML(group.category)}">
+            <button class="menu-category-heading" type="button" aria-expanded="${openCategories.has(group.category)}" aria-controls="menu-content-${categoryOrder.indexOf(group.category)}">
+              <span class="category-title-wrap"><h3>${escapeHTML(group.category)}</h3><span>${group.items.length} ${group.items.length === 1 ? 'item' : 'items'}</span></span>
+              <span class="category-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="menu-category-content" id="menu-content-${categoryOrder.indexOf(group.category)}" ${openCategories.has(group.category) ? '' : 'hidden'}>
+            <div class="menu-items-grid">${group.items.map((item) => {
+              const nutrition = (item.p !== undefined || item.c !== undefined || item.f !== undefined || item.kcal !== undefined)
+                ? `<div class="menu-item-meta">${item.p !== undefined ? `<span class="menu-meta-chip">P ${item.p}g</span>` : ''}${item.c !== undefined ? `<span class="menu-meta-chip">C ${item.c}g</span>` : ''}${item.f !== undefined ? `<span class="menu-meta-chip">F ${item.f}g</span>` : ''}${item.kcal !== undefined ? `<span class="menu-meta-chip">${item.kcal} kcal</span>` : ''}</div>`
+                : `<div class="menu-item-meta"><span class="menu-meta-chip">${escapeHTML(item.kind || 'Menu favourite')}</span></div>`;
+              const photo = categoryImages[item.category] || categoryImages['Power Meals'];
+              return `<article class="menu-item-card">
+                <div class="menu-item-photo"><img src="${photo}" alt="Representative ${escapeHTML(group.category.toLowerCase())} food photography for ${escapeHTML(item.name)}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+                <div class="menu-item-content">
+                  <div class="menu-item-head"><h4 class="menu-item-name">${escapeHTML(item.name)}</h4><span class="menu-item-price">₹${item.price}</span></div>
+                  ${item.desc ? `<p class="menu-item-desc">${escapeHTML(item.desc)}</p>` : ''}
+                  ${nutrition}
+                  <a class="menu-enquire" href="${whatsappUrl(item.name)}" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp ↗</a>
+                </div>
+              </article>`;
+            }).join('')}</div>
+            </div>
+          </section>`).join('');
+
+        const countText = `${visible.length} of ${menuItems.length} menu items`;
+        resultsLabel.textContent = selectedCategory === 'All' && !term ? `Showing all ${countText}` : `Showing ${countText}`;
+        emptyState.hidden = visible.length !== 0;
+        categoryList.hidden = visible.length === 0;
+      }
+
+      filterList.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-category]');
+        if (!button) return;
+        selectedCategory = button.dataset.category;
+        openCategories = selectedCategory === 'All' ? new Set() : new Set([selectedCategory]);
+        filterList.querySelectorAll('.menu-filter').forEach((filter) => {
+          const active = filter === button;
+          filter.classList.toggle('active', active);
+          filter.setAttribute('aria-pressed', String(active));
+        });
+        renderMenu();
+      });
+      categoryList.addEventListener('click', (event) => {
+        const heading = event.target.closest('.menu-category-heading');
+        if (!heading) return;
+        const group = heading.closest('[data-menu-group]');
+        const category = group.dataset.menuGroup;
+        if (openCategories.has(category)) openCategories.delete(category);
+        else openCategories.add(category);
+        group.classList.toggle('is-open', openCategories.has(category));
+        heading.setAttribute('aria-expanded', String(openCategories.has(category)));
+        group.querySelector('.menu-category-content').hidden = !openCategories.has(category);
+      });
+      document.getElementById('expand-menu-categories').addEventListener('click', () => {
+        openCategories = new Set(categoryOrder);
+        renderMenu();
+      });
+      document.getElementById('collapse-menu-categories').addEventListener('click', () => {
+        openCategories.clear();
+        renderMenu();
+      });
+      searchInput.addEventListener('input', () => {
+        const term = searchInput.value.trim();
+        openCategories = term ? new Set(categoryOrder) : (selectedCategory === 'All' ? new Set() : new Set([selectedCategory]));
+        renderMenu();
+      });
+      renderMenu();
+    })();
+
+    (() => {
+      const toggle = document.getElementById('menu-toggle');
+      const nav = document.getElementById('primary-navigation');
+      const year = document.getElementById('year');
+      year.textContent = new Date().getFullYear();
+
+      const closeMenu = () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+      };
+
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      });
+
+      nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 760) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>
